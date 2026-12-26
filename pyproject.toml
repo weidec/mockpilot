@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mockpilot"
+version = "0.1.0"
+description = "A deterministic, OpenAI-compatible mock model server for testing tool-calling agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+mockpilot = "mockpilot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["mockpilot*"]
+

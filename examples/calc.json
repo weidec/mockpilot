@@ -1,0 +1,21 @@
+{
+  "name": "two-turn tool-call example",
+  "models": ["mockpilot-1"],
+  "responses": [
+    {
+      "expect": { "last_role": "user", "request_contains": "list the files" },
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          { "id": "call_1", "type": "function", "function": { "name": "list_files", "arguments": "{}" } }
+        ]
+      }
+    },
+    {
+      "expect": { "last_role": "tool", "last_content_contains": "calc.py" },
+      "message": { "role": "assistant", "content": "The workspace contains calc.py." }
+    }
+  ]
+}
+
